@@ -1,0 +1,5 @@
+http://localhost:5173
+cd "C:\Users\garyl\OneDrive\Documents\GitHub\claude-maze\.claude\worktrees\cool-lumiere"
+npm run dev
+
+node node_modules/vite/bin/vite.js
