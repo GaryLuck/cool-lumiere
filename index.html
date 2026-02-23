@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Solver</title>
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #0f0f1a;
+        color: #e0e0e0;
+        font-family: 'Courier New', monospace;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      #header {
+        background: #16213e;
+        border-bottom: 2px solid #0f3460;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        font-size: 1.1rem;
+        color: #4a9eff;
+        white-space: nowrap;
+        letter-spacing: 1px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .key-hint {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        color: #aaa;
+      }
+
+      kbd {
+        background: #0f3460;
+        border: 1px solid #4a9eff55;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 2px 7px;
+        font-size: 0.75rem;
+        color: #4a9eff;
+        font-family: inherit;
+      }
+
+      .sep {
+        color: #333;
+        font-size: 1.2rem;
+      }
+
+      .legend {
+        display: flex;
+        gap: 12px;
+        margin-left: auto;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.75rem;
+        color: #aaa;
+      }
+
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      #canvas-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        background: #0f0f1a;
+      }
+
+      #maze-canvas {
+        cursor: crosshair;
+        display: block;
+      }
+
+      #footer {
+        background: #16213e;
+        border-top: 2px solid #0f3460;
+        padding: 5px 16px;
+        font-size: 0.8rem;
+        min-height: 26px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #status {
+        color: #ccc;
+      }
+
+      #status.success { color: #00c851; }
+      #status.error   { color: #ff6b6b; }
+      #status.info    { color: #4a9eff; }
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <h1>Maze Solver</h1>
+      <div class="controls">
+        <div class="key-hint">
+          <span>Draw:</span>
+          <span>Click &amp; Drag</span>
+        </div>
+        <span class="sep">|</span>
+        <div class="key-hint">
+          <kbd>S</kbd>
+          <span>Solve</span>
+        </div>
+        <div class="key-hint">
+          <kbd>R</kbd>
+          <span>Reset</span>
+        </div>
+        <div class="key-hint">
+          <kbd>[</kbd> <kbd>]</kbd>
+          <span>Brush size</span>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="legend-item">
+          <div class="dot" style="background:#00c851"></div>
+          <span>Start</span>
+        </div>
+        <div class="legend-item">
+          <div class="dot" style="background:#ff4444"></div>
+          <span>End</span>
+        </div>
+        <div class="legend-item">
+          <div class="dot" style="background:#4a9eff"></div>
+          <span>Exploring</span>
+        </div>
+        <div class="legend-item">
+          <div class="dot" style="background:#ffd700"></div>
+          <span>Solution</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="canvas-container">
+      <canvas id="maze-canvas"></canvas>
+    </div>
+
+    <div id="footer">
+      <span id="status">Draw paths with your mouse to carve a maze, then press S to solve.</span>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
